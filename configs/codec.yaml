@@ -1,0 +1,26 @@
+codec:
+  sample_rate: 16000
+  in_channels: 1
+  latent_dim: 128
+  encoder_channels: [64, 96, 128, 128]
+  strides: [5, 4, 4, 4]
+  num_quantizers: 4
+  codebook_size: 256
+  commitment_weight: 0.25
+
+train:
+  train_manifest: datasets/processed/train.jsonl
+  validation_manifest: datasets/processed/validation.jsonl
+  segment_seconds: 2.0
+  batch_size: 2
+  num_workers: 0
+  epochs: 100
+  learning_rate: 0.0002
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  amp: true
+  seed: 42
+  log_every_steps: 20
+  output_dir: checkpoints
+  save_every_epochs: 1
+  scheduler: cosine

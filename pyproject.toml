@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catai-audio"
+version = "0.1.0"
+description = "CatAI Audio: from-scratch text-conditioned sound-effect generation research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "CatAI contributors" }]
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "soundfile>=0.12",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+catai-audio-prepare = "catai_audio.data.prepare:main"
+catai-audio-split-manifest = "catai_audio.data.split_manifest:main"
+catai-audio-train-codec = "catai_audio.training.train_codec:main"
+catai-audio-evaluate-codec = "catai_audio.evaluation.codec:main"
+
+[tool.setuptools.packages.find]
+include = ["catai_audio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
